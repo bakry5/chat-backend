@@ -22,10 +22,18 @@ app.use(
   })
 );
 
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ message: "Database connection error" });
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 
 server.listen(PORT, () => {
   console.log("server is running on PORT:" + PORT);
-  connectDB();
 });
